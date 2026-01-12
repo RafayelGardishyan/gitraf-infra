@@ -70,6 +70,8 @@ spec:
               readOnly: true
             - name: build-dir
               mountPath: /tmp/gitraf-server-build
+            - name: binary
+              mountPath: /app/bin
           resources:
             requests:
               memory: "64Mi"
@@ -105,4 +107,8 @@ spec:
         - name: build-dir
           hostPath:
             path: /tmp/gitraf-server-build
+            type: DirectoryOrCreate
+        - name: binary
+          hostPath:
+            path: /opt/gitraf-server/bin
             type: DirectoryOrCreate

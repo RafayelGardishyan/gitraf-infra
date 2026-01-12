@@ -36,9 +36,9 @@ gitraf-infra/
 ### 2. Build and import Docker images
 
 ```bash
-# Build gitraf-server
-cd /path/to/gitraf-server
-docker build -t gitraf-server:latest .
+# Build gitraf-server (from gitraf-ecosystem root)
+cd /path/to/gitraf-ecosystem
+docker build -f gitraf-server/Dockerfile -t gitraf-server:latest .
 k3s ctr images import <(docker save gitraf-server:latest)
 
 # Build ogit
