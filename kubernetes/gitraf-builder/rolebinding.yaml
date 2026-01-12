@@ -1,0 +1,16 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: gitraf-builder
+  namespace: gitraf
+  labels:
+    app: gitraf-builder
+    managed-by: gitraf
+subjects:
+  - kind: ServiceAccount
+    name: gitraf-server
+    namespace: gitraf
+roleRef:
+  kind: Role
+  name: gitraf-builder
+  apiGroup: rbac.authorization.k8s.io
