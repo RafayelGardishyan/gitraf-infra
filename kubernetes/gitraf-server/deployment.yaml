@@ -8,6 +8,10 @@ metadata:
     app.kubernetes.io/component: web-ui
 spec:
   replicas: 1
+  # Recreate strategy ensures old pod terminates before new one starts
+  # Required for hostNetwork deployments where only one pod can hold the port
+  strategy:
+    type: Recreate
   selector:
     matchLabels:
       app: gitraf-server
@@ -64,6 +68,8 @@ spec:
             - name: certs
               mountPath: /certs
               readOnly: true
+            - name: build-dir
+              mountPath: /tmp/gitraf-server-build
           resources:
             requests:
               memory: "64Mi"
@@ -96,3 +102,7 @@ spec:
         - name: certs
           hostPath:
             path: /opt/gitraf-server
+        - name: build-dir
+          hostPath:
+            path: /tmp/gitraf-server-build
+            type: DirectoryOrCreate
