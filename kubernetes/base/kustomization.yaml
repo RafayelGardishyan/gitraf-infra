@@ -6,6 +6,7 @@ kind: Kustomization
 
 resources:
   - namespace.yaml
+  - ../gitraf-builder
   - ../gitraf-server
   - ../gitraf-core
   - ../nginx

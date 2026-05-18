@@ -22,6 +22,9 @@ spec:
         app.kubernetes.io/name: gitraf-server
         app.kubernetes.io/component: web-ui
     spec:
+      # Runs as the gitraf-server SA (gitraf-builder Role) so the CI and Pages
+      # modules can create Kubernetes Jobs and read pod logs.
+      serviceAccountName: gitraf-server
       hostNetwork: true
       dnsPolicy: ClusterFirstWithHostNet
       containers:
@@ -55,6 +58,9 @@ spec:
             - "$(GITRAF_TAILNET_URL)"
             - "--pages-base-url"
             - "$(GITRAF_PAGES_BASE_URL)"
+          env:
+            - name: GITRAF_HOOK_URL
+              value: http://gitraf-server.gitraf.svc.cluster.local
           envFrom:
             - configMapRef:
                 name: gitraf-server-config

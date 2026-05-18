@@ -6,9 +6,8 @@ namespace: gitraf
 resources:
   - configmap.yaml
   - deployment.yaml
-  # Service not needed with hostNetwork (pods bind directly to host ports)
-  # Uncomment if using NodePort/ClusterIP instead
-  # - service.yaml
+  # ClusterIP service is used by internal post-receive hooks to call gitraf-server.
+  - service.yaml
   # - pvc.yaml  # Optional: use if you want PVC instead of hostPath
   # - ingress.yaml  # Optional: for ingress-based routing
 
